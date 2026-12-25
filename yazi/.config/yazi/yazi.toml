@@ -1,7 +1,62 @@
 [opener]
-edit = [
-  { run = 'foot -e nvim "$@"', desc = "nvim", for = "unix", block = true },
+edit = [{ run = '$EDITOR %s', block = true, desc = "Editor", for = "unix" }]
+play = [
+  { run = 'mpv --no-terminal %s', orphan = true, desc = "mpv", for = "unix" },
 ]
+view = [{ run = 'imv %s', orphan = true, desc = "imv", for = "unix" }]
+pdf = [{ run = 'zathura %s1', orphan = true, desc = "zathura", for = "unix" }]
 open = [
-  { run = 'xdg-open "$@"', desc = "System open", for = "unix", orphan = true },
+  { run = 'xdg-open %s1', orphan = true, desc = "System open", for = "unix" },
+]
+
+[open]
+rules = [
+  { url = "*/", use = [
+    "edit",
+    "open",
+    "reveal",
+  ] },
+
+  { mime = "text/*", use = [
+    "edit",
+    "reveal",
+  ] },
+  { mime = "application/json", use = [
+    "edit",
+    "reveal",
+  ] },
+  { mime = "application/x-yaml", use = [
+    "edit",
+    "reveal",
+  ] },
+  { mime = "inode/x-empty", use = [
+    "edit",
+    "reveal",
+  ] },
+
+  { mime = "image/*", use = [
+    "view",
+    "open",
+    "reveal",
+  ] },
+  { mime = "video/*", use = [
+    "play",
+    "open",
+    "reveal",
+  ] },
+  { mime = "audio/*", use = [
+    "play",
+    "open",
+    "reveal",
+  ] },
+  { mime = "application/pdf", use = [
+    "pdf",
+    "open",
+    "reveal",
+  ] },
+
+  { mime = "*", use = [
+    "open",
+    "reveal",
+  ] },
 ]
