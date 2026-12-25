@@ -5,8 +5,9 @@ output "DP-1" {
     pos 0 0
     transform normal
     scale 1.0
-    scale_filter nearest
-    adaptive_sync off
+    scale_filter linear
     dpms on
+    render_bit_depth 10
+    hdr off
 }
 output "eDP-1" disable
