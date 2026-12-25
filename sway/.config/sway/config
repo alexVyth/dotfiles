@@ -63,7 +63,7 @@ bindsym --to-code $mod+r mode "resize"
 bindsym --to-code $mod+Shift+c reload
 bindsym --to-code $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
 
-bindsym $mod+space focus mode_toggle
+bindsym --to-code $mod+space focus mode_toggle
 bindsym $mod+Shift+space floating toggle
 
 bindsym $mod+Return exec foot
@@ -81,10 +81,6 @@ bindsym mod4+Up exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
 
 bindsym XF86TouchpadToggle exec swaymsg input type:touchpad events toggle enabled disabled
 bindsym --to-code $mod+o exec swaymsg input type:touchpad events toggle enabled disabled
-input type:touchpad {
-    tap enabled
-    natural_scroll disabled
-}
 
 bindsym XF86MonBrightnessUp exec brightnessctl s +5%
 bindsym XF86MonBrightnessDown exec brightnessctl s 5%-
@@ -100,13 +96,24 @@ bindsym XF86AudioPause exec playerctl pause
 bindsym XF86AudioNext exec playerctl next
 bindsym XF86AudioPrev exec playerctl previous
 
-bindsym --to-code $mod+shift+s exec playerctl play-pause
-bindsym --to-code $mod+shift+n exec playerctl next
-bindsym --to-code $mod+shift+p exec playerctl previous
+bindsym --to-code $mod+Shift+s exec playerctl play-pause
+bindsym --to-code $mod+Shift+n exec playerctl next
+bindsym --to-code $mod+Shift+p exec playerctl previous
 
-bindsym $mod+grave exec swaync-client -t -sw
+bindsym --to-code $mod+grave exec swaync-client -t -sw
 bindsym --to-code --release mod1+l exec swaylock --color 000000
 bindsym --to-code $mod+c exec cliphist list | fuzzel --dmenu | cliphist decode | wl-copy
+
+# input
+input * {
+    xkb_layout us,gr
+    xkb_options grp:caps_toggle
+}
+
+input type:touchpad {
+    tap enabled
+    natural_scroll disabled
+}
 
 # wm colors
 set $red #cc241d
@@ -118,7 +125,7 @@ set $darkgray #3b3b3b
 client.focused          $green    $green    $darkgray $green    $green
 client.focused_inactive $darkgray $darkgray $yellow   $darkgray $darkgray
 client.unfocused        $darkgray $darkgray $yellow   $darkgray $darkgray
-client.urgent           $red      $red      $darkgray    $red      $red
+client.urgent           $red      $red      $darkgray $red      $red
 
 # resize mode
 mode "resize" {
@@ -134,10 +141,6 @@ mode "resize" {
 
 # autostart
 exec autotiling-rs
-input * {
-    xkb_layout us,gr
-    xkb_options grp:caps_toggle
-}
 exec swaync
 exec gammastep
 exec wl-paste --watch cliphist store
