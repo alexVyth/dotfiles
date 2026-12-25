@@ -133,7 +133,7 @@ mode "resize" {
 }
 
 # autostart
-exec autotiling
+exec autotiling-rs
 input * {
     xkb_layout us,gr
     xkb_options grp:caps_toggle
