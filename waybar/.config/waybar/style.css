@@ -37,24 +37,26 @@
 }
 
 /* Each module */
+#backlight,
 #battery,
 #clock,
 #cpu,
-#custom-keyboard-layout,
+#language,
 #memory,
 #mode,
+#mpris,
 #network,
 #pulseaudio,
 #temperature,
 #tray {
-    padding-left: 10px;
-    padding-right: 10px;
+    padding-left: 8px;
+    padding-right: 8px;
 }
 
-
-/* -----------------------------------------------------------------------------
- * Module styles
- * -------------------------------------------------------------------------- */
+#idle_inhibitor {
+    padding-left: 8px;
+    padding-right: 4px;
+}
 
 #battery {
     animation-timing-function: linear;
@@ -84,10 +86,6 @@
     font-weight: bold;
 }
 
-#cpu {
-  /* No styles */
-}
-
 #cpu.warning {
     color: #d79921;
 }
@@ -115,49 +113,19 @@
 #mode {
     background: #458588;
     border-top: 2px solid #ebdbb2;
-    /* To compensate for the top border and still have vertical centering */
     padding-bottom: 2px;
-}
-
-#network {
-    /* No styles */
 }
 
 #network.disconnected {
     color: #d79921;
 }
 
-#pulseaudio {
-    /* No styles */
-}
-
-#pulseaudio.muted {
-    /* No styles */
-}
-
-#custom-spotify {
-    color: #98971a;
-}
-
-#temperature {
-    /* No styles */
-}
-
 #temperature.critical {
     color: #cc241d;
 }
 
-#tray {
-    /* No styles */
-}
-
-#window {
-    font-weight: bold;
-}
-
 #workspaces button {
     border-top: 2px solid transparent;
-    /* To compensate for the top border and still have vertical centering */
     padding-bottom: 2px;
     padding-left: 10px;
     padding-right: 10px;
