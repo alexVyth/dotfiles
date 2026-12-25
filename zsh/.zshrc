@@ -46,9 +46,6 @@ function y() {
 # GKE GCloud Auth Plugin
 export USE_GKE_GCLOUD_AUTH_PLUGIN=True
 
-# Initialize pyenv
-eval "$(pyenv init -)"
-
 # Enable powerlevel10 theme
 source /usr/share/zsh-theme-powerlevel10k/powerlevel10k.zsh-theme
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
