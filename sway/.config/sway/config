@@ -1,10 +1,10 @@
 # idle options
 
 exec swayidle -w \
-    timeout 300 'swaylock -f -c 000000' \
+    timeout 300 'swaylock -f' \
     timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
     timeout 10 'if pgrep -x swaylock; then swaymsg "output * power off"; fi' resume 'if pgrep -x swaylock; then swaymsg "output * power on"; fi' \
-    before-sleep 'playerctl pause; swaylock -f -c 000000' \
+    before-sleep 'playerctl pause; swaylock -f' \
     after-resume 'swaymsg "output * power on"'
 
 # options
@@ -102,7 +102,7 @@ bindsym --locked --to-code $mod+Shift+n exec playerctl next
 bindsym --locked --to-code $mod+Shift+p exec playerctl previous
 
 bindsym --to-code $mod+grave exec swaync-client -t -sw
-bindsym --to-code --release mod1+l exec swaylock --color 000000
+bindsym --to-code --release mod1+l exec swaylock -f
 bindsym --to-code $mod+c exec cliphist list | fuzzel --dmenu | cliphist decode | wl-copy
 
 # input

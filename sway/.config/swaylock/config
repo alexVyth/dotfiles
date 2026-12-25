@@ -1,0 +1,28 @@
+image=~/.config/sway/wallpaper.png
+scaling=fill
+color=1d2021
+indicator-radius=50
+indicator-thickness=4
+
+# Quiet resting state
+inside-color=1d202140
+ring-color=3c383655
+text-color=a8998480
+
+# Clear input feedback (cool slate/teal/red instead of yellow)
+key-hl-color=a89984ff
+bs-hl-color=ea6962ff
+
+inside-clear-color=282828e6
+ring-clear-color=83a598ff
+text-clear-color=ebdbb2ff
+
+inside-ver-color=282828e6
+ring-ver-color=689d6aff
+text-ver-color=ebdbb2ff
+
+inside-wrong-color=3c1f1ee6
+ring-wrong-color=ea6962ff
+text-wrong-color=ebdbb2ff
+
+separator-color=00000000
