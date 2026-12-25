@@ -26,6 +26,7 @@ source "$ZSH/oh-my-zsh.sh"
 zstyle ':omz:update' mode auto
 
 # Aliases
+alias vim="nvim"
 alias bt='bluetoothctl'
 alias ptest='TZ=UTC LD_LIBRARY_PATH="$HOME/.local/lib:$LD_LIBRARY_PATH" poetry run pytest'
 alias runpod="$HOME/code/plum/infra/opsbox/runpod/run.sh"
