@@ -22,7 +22,6 @@ floating_modifier $mod
 focus_wrapping no
 focus_follows_mouse no
 default_border pixel 1
-for_window [app_id="^.*"] border pixel 1
 hide_edge_borders smart
 
 # keyboard bindings
@@ -68,17 +67,17 @@ bindsym $mod+space focus mode_toggle
 bindsym $mod+Shift+space floating toggle
 
 bindsym $mod+Return exec foot
-bindsym --to-code $mod+d exec rofi -show run
+bindsym --to-code $mod+d exec rofi -show drun
 
-bindsym XF86AudioRaiseVolume exec pactl set-sink-volume @DEFAULT_SINK@ +5%
-bindsym XF86AudioLowerVolume exec pactl set-sink-volume @DEFAULT_SINK@ -5%
-bindsym XF86AudioMute exec pactl set-sink-mute @DEFAULT_SINK@ toggle
-bindsym XF86AudioMicMute exec pactl set-source-mute @DEFAULT_SOURCE@ toggle
+bindsym XF86AudioRaiseVolume exec wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+
+bindsym XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+bindsym XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+bindsym XF86AudioMicMute exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
 
-bindsym mod4+Right exec pactl set-sink-volume @DEFAULT_SINK@ +5%
-bindsym mod4+Left exec pactl set-sink-volume @DEFAULT_SINK@ -5%
-bindsym mod4+Down exec pactl set-sink-mute @DEFAULT_SINK@ toggle
-bindsym mod4+Up exec pactl set-source-mute @DEFAULT_SOURCE@ toggle
+bindsym mod4+Right exec wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+
+bindsym mod4+Left exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+bindsym mod4+Down exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+bindsym mod4+Up exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
 
 bindsym XF86TouchpadToggle exec swaymsg input type:touchpad events toggle enabled disabled
 bindsym --to-code $mod+o exec swaymsg input type:touchpad events toggle enabled disabled
@@ -133,12 +132,6 @@ mode "resize" {
         bindsym --to-code q mode "default"
 }
 
-# window rules
-assign [app_id="google-chrome"] $ws2
-assign [app_id="signal"] $ws3
-assign [app_id="com.viber.Viber"] $ws3
-assign [app_id="Slack"] $ws3
-
 # autostart
 exec autotiling
 input * {
@@ -150,8 +143,6 @@ exec gammastep
 exec wl-paste --watch cliphist store
 exec swaybg -i ~/.config/sway/wallpaper.png -m fill
 
-exec swaymsg 'workspace 1; exec foot'
-exec swaymsg 'workspace 1; exec foot'
 exec google-chrome-stable
 
 include /etc/sway/config.d/*
