@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Neovim
+Exec=foot -e nvim %F
+Terminal=false
+Categories=Utility;TextEditor;
+MimeType=text/plain;text/markdown;application/json;application/x-yaml;text/x-python;text/x-shellscript;

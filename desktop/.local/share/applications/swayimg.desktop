@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=swayimg
+Exec=swayimg %F
+Terminal=false
+Categories=Graphics;Viewer;
