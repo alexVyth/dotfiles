@@ -67,7 +67,7 @@ bindsym $mod+space focus mode_toggle
 bindsym $mod+Shift+space floating toggle
 
 bindsym $mod+Return exec foot
-bindsym --to-code $mod+d exec rofi -show drun
+bindsym --to-code $mod+d exec fuzzel
 
 bindsym XF86AudioRaiseVolume exec wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+
 bindsym XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
@@ -106,7 +106,7 @@ bindsym --to-code $mod+shift+p exec playerctl previous
 
 bindsym $mod+grave exec swaync-client -t -sw
 bindsym --to-code --release mod1+l exec swaylock --color 000000
-bindsym --to-code $mod+c exec cliphist list | rofi -dmenu | cliphist decode | wl-copy
+bindsym --to-code $mod+c exec cliphist list | fuzzel --dmenu | cliphist decode | wl-copy
 
 # wm colors
 set $red #cc241d
